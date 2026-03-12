@@ -17,7 +17,6 @@ public class AddressBookApplication {
 	public static void main(String[] args) {
 
 		SpringApplication.run(AddressBookApplication.class, args);
-
 		System.out.println("Welcome to Address Book Program");
 
 		Scanner scanner = new Scanner(System.in);
@@ -57,6 +56,12 @@ public class AddressBookApplication {
 		String name = scanner.nextLine();
 
 		addressBook.editContact(name);
+
+		// UC4: Delete Contact
+		System.out.print("Enter name to delete contact: ");
+		String deleteName = scanner.nextLine();
+
+		addressBook.deleteContact(deleteName);
 
 		scanner.close();
 	}
