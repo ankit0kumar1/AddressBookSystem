@@ -1,6 +1,7 @@
 package com.app.addressbook;
 
 import java.util.*;
+import java.util.stream.*;
 
 import org.springframework.boot.SpringApplication;
 import com.app.addressbook.service.*;
@@ -32,7 +33,9 @@ public class AddressBookApplication {
 			System.out.println("4. Delete Contact");
 			System.out.println("5. Display Contacts");
 			System.out.println("6. Search Person by City or State");
-			System.out.println("7. Exit");
+			System.out.println("7. View Persons by City");
+			System.out.println("8. View Persons by State");
+			System.out.println("9. Exit");
 
 			System.out.print("Enter choice: ");
 			choice = scanner.nextInt();
@@ -157,12 +160,36 @@ public class AddressBookApplication {
 						.forEach(System.out::println);
 			}
 
-			case 7 -> System.out.println("Exiting Program");
+			case 7 -> {
+
+				// Group persons by city
+				Map<String, List<Person>> cityMap = addressBookMap.values().stream()
+						.flatMap(book -> book.getContacts().stream()).collect(Collectors.groupingBy(Person::getCity));
+
+				cityMap.forEach((city, persons) -> {
+					System.out.println("\nCity: " + city);
+					persons.forEach(System.out::println);
+				});
+			}
+
+			case 8 -> {
+
+				// Group persons by state
+				Map<String, List<Person>> stateMap = addressBookMap.values().stream()
+						.flatMap(book -> book.getContacts().stream()).collect(Collectors.groupingBy(Person::getState));
+
+				stateMap.forEach((state, persons) -> {
+					System.out.println("\nState: " + state);
+					persons.forEach(System.out::println);
+				});
+			}
+
+			case 9 -> System.out.println("Exiting Program");
 
 			default -> System.out.println("Invalid Choice");
 			}
 
-		} while (choice != 7);
+		} while (choice != 9);
 
 		scanner.close();
 	}
